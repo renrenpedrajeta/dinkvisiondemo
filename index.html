@@ -460,6 +460,7 @@
     .screenshot-viewer button { min-height: 44px; padding: 8px 16px; border: 1px solid var(--line); border-radius: 8px; background: white; cursor: pointer; }
     .screenshot-viewer img { display: block; width: 100%; height: auto; max-height: 75dvh; object-fit: contain; }
     @media screen and (min-width: 1100px) {
+      .pikol-layout { min-height: calc(100dvh - 214px - env(safe-area-inset-bottom)); }
       .pikol-gallery > .pikol-shot img { max-height: clamp(220px, 36dvh, 420px); }
       .pikol-previews img { max-height: clamp(100px, 15dvh, 180px); }
     }
