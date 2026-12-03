@@ -468,6 +468,10 @@
     @media screen and (max-width: 480px) { .pikol-previews { grid-template-columns: minmax(0, 1fr); } }
     .booking-gallery > .pikol-shot img { aspect-ratio: 679 / 451; max-height: none; }
 
+    .dinkvision-gallery { grid-template-rows: auto auto; }
+    .dinkvision-gallery .hero-shot, .dinkvision-gallery .thumb { aspect-ratio: auto; align-self: start; }
+    .dinkvision-gallery .hero-shot img, .dinkvision-gallery .thumb img { display: block; width: 100%; height: auto; }
+
     .comparison .slide-inner { padding-top: 36px; }
     .comparison h2 { font-size: clamp(30px, 3vw, 48px); margin-bottom: 22px; }
     .comparison-step { margin: 0 0 12px; font-size: 15px; font-weight: 800; letter-spacing: .06em; }
@@ -637,7 +641,7 @@
               <p class="body">Administrators can add courts, enroll cameras or tablets, and review recording activity from the same workspace.</p>
               <div class="feature-tags"><span>Venue overview</span><span>Court setup</span><span>Device enrollment</span><span>Recording logs</span><span>Google Drive</span></div>
             </div>
-            <div class="gallery reveal d2">
+            <div class="gallery dinkvision-gallery reveal d2">
               <div class="hero-shot"><img src="assets/dinkvision/welcome.png" alt="Dink Vision court-side welcome screen"></div>
               <div class="thumbs" style="grid-template-columns: repeat(3, minmax(0, 1fr))">
                 <div class="thumb"><img src="assets/dinkvision/venue-management.png" alt="Dink Vision venue management dashboard"></div>
