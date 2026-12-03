@@ -472,6 +472,12 @@
     .dinkvision-gallery .hero-shot, .dinkvision-gallery .thumb { aspect-ratio: auto; align-self: start; }
     .dinkvision-gallery .hero-shot img, .dinkvision-gallery .thumb img { display: block; width: 100%; height: auto; }
 
+    .device-frames.device-photos { height: auto; align-items: center; grid-template-columns: 1.3fr 1fr; }
+    .device-photo { margin: 0; min-width: 0; overflow: hidden; border: 1px solid var(--line); border-radius: 12px; background: white; box-shadow: var(--shadow); }
+    .device-photo img { display: block; width: 100%; height: auto; }
+    .device-photo figcaption { padding: 12px; color: var(--ink); text-align: center; font-size: 14px; font-weight: 700; }
+    @media screen and (max-width: 480px) { .device-frames.device-photos { grid-template-columns: minmax(0, 1fr); } }
+
     .comparison .slide-inner { padding-top: 36px; }
     .comparison h2 { font-size: clamp(30px, 3vw, 48px); margin-bottom: 22px; }
     .comparison-step { margin: 0 0 12px; font-size: 15px; font-weight: 800; letter-spacing: .06em; }
@@ -664,9 +670,9 @@
               <p class="body"><strong>WrenLabs provides each court with one tablet and one camera.</strong> The camera records every rally, while the tablet gives players a simple way to start, manage, and save their match recordings through Dink Vision.</p>
               <div class="warranty"><strong>Warranty coverage</strong><br>The selected store or supplier provides the warranty for all devices. Both parties will follow the supplier's warranty terms, conditions, and coverage.</div>
             </div>
-            <div class="device-frames reveal d2">
-              <div class="device-placeholder"><div><strong>Tablet image</strong><span>Official device image to be added later</span></div></div>
-              <div class="device-placeholder"><div><strong>Camera image</strong><span>Official device image to be added later</span></div></div>
+            <div class="device-frames device-photos reveal d2">
+              <figure class="device-photo"><img src="assets/devices/tablet.png" alt="Tablet displaying the Dink Vision welcome screen" width="1536" height="2048"><figcaption>Court-side tablet</figcaption></figure>
+              <figure class="device-photo"><img src="assets/devices/camera.png" alt="Court recording camera mounted on a stand" width="461" height="801"><figcaption>Recording camera</figcaption></figure>
             </div>
           </div>
         </div>
