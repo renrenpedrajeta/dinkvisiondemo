@@ -507,6 +507,35 @@
       .cover-credit { margin-top: 20px; }
     }
 
+    .definition-slide { background: #fffefa; }
+    .definition-slide::before { content: ''; position: absolute; inset: 0 auto 0 0; width: 10%; background: linear-gradient(155deg, transparent 58%, #00c9b7 58%, #00c9b7 59%, transparent 59%, transparent 74%, #d9f541 74%, #d9f541 76%, transparent 76%), #031d35; }
+    .definition-slide .brand { left: 14%; color: #031d35; }
+    .definition-slide .brand-context::after { content: ''; display: block; width: 110px; height: 5px; margin-top: 14px; background: #d9f541; }
+    .definition-slide .slide-inner { max-width: none; padding: 110px 5% 48px 14%; grid-template-columns: minmax(0, 1fr) clamp(72px, 9vw, 150px); gap: clamp(24px, 4vw, 64px); align-content: center; }
+    .definition-slide .definition-copy { width: 100%; max-width: 1250px; text-align: left; }
+    .definition-slide .eyebrow { color: #008f87; font-size: clamp(15px, 1.6vw, 24px); letter-spacing: .03em; margin-bottom: 18px; }
+    .definition-slide h2 { color: #031d35; font-size: clamp(38px, 4.8vw, 78px); line-height: 1.12; margin-bottom: 28px; }
+    .definition-slide .definition-lead { max-width: none; margin: 0; padding: clamp(20px, 2.3vw, 36px); border: 6px solid #00c9b7; background: linear-gradient(120deg, #effcf7, #d7f8ef); color: #031d35; font-size: clamp(23px, 2.2vw, 35px); line-height: 1.35; }
+    .definition-slide .definition-detail { max-width: none; margin: 28px 0 0; color: #182e43; font-size: clamp(18px, 1.8vw, 27px); line-height: 1.5; }
+    .overview-icons { display: flex; flex-direction: column; align-items: center; width: 100%; color: #03253d; }
+    .overview-icons svg { width: 100%; height: auto; max-width: 130px; fill: none; stroke: currentColor; stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; }
+    .overview-icons svg .accent { stroke: #00ad9e; }
+    .overview-icons .connector { height: clamp(32px, 5vh, 72px); border-left: 5px dotted #00ad9e; margin: 16px 0; }
+    @media screen and (max-width: 900px) {
+      .definition-slide .slide-inner { grid-template-columns: minmax(0, 1fr); padding: 110px 6% 40px 14%; gap: 28px; }
+      .overview-icons { flex-direction: row; justify-content: center; }
+      .overview-icons svg { width: 64px; }
+      .overview-icons .connector { height: 0; width: 36px; border-left: 0; border-top: 4px dotted #00ad9e; margin: 0 16px; }
+    }
+    @media screen and (max-width: 480px) {
+      .definition-slide::before { width: 12px; }
+      .definition-slide .brand { left: 32px; }
+      .definition-slide .slide-inner { padding: 106px 20px 32px 32px; }
+      .definition-slide h2 { font-size: clamp(32px, 8vw, 38px); }
+      .definition-slide .definition-lead { font-size: 21px; padding: 18px; border-width: 4px; }
+      .overview-icons svg { width: 52px; }
+    }
+
     .comparison .slide-inner { padding-top: 36px; }
     .comparison h2 { font-size: clamp(30px, 3vw, 48px); margin-bottom: 22px; }
     .comparison-step { margin: 0 0 12px; font-size: 15px; font-weight: 800; letter-spacing: .06em; }
@@ -609,9 +638,16 @@
         <div class="slide-inner with-brand">
           <div class="definition-copy reveal">
             <p class="eyebrow">Product overview</p>
-            <h2>What is Dink Vision?</h2>
+            <h2>What is DinkVision?</h2>
             <p class="definition-lead">Dink Vision is a smart pickleball recording platform that makes it easy for players to capture matches, save memorable moments, and access their footage online.</p>
             <p class="definition-detail">Players use simple court-side controls to start a session and select who receives the recording. Automated video management handles processing and delivery so everyone can focus on the game.</p>
+          </div>
+          <div class="overview-icons" aria-hidden="true">
+            <svg viewBox="0 0 100 80"><rect x="8" y="13" width="60" height="54" rx="12"/><path d="M68 30 91 18v44L68 50Z"/><circle class="accent" cx="38" cy="40" r="12"/></svg>
+            <span class="connector"></span>
+            <svg viewBox="0 0 100 100"><path d="M15 37a37 37 0 1 1 0 29M15 18v22h22"/><path class="accent" d="m43 33 25 17-25 17Z"/></svg>
+            <span class="connector"></span>
+            <svg viewBox="0 0 100 90"><path d="M29 71H23a18 18 0 0 1-1-36 28 28 0 0 1 54-6 21 21 0 0 1 2 42H68"/><path class="accent" d="M49 78V42m-15 15 15-15 15 15"/></svg>
           </div>
         </div>
         <span class="page">04 / 14</span>
