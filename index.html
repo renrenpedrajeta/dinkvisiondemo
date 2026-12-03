@@ -557,6 +557,40 @@
       .package-title-slide .package-title { font-size: clamp(32px, 9vw, 42px); }
     }
 
+    .team-slide { background: #fffefa; }
+    .team-slide::before { content: ''; position: absolute; inset: 0 auto 0 0; width: 18px; background: linear-gradient(145deg, transparent 46%, #00c9b7 46%, #00c9b7 51%, transparent 51%, transparent 75%, #d9f541 75%, #d9f541 80%, transparent 80%), #031d35; }
+    .team-slide .brand { left: 48px; color: #031d35; border-left: 6px solid #00c9b7; padding-left: 14px; }
+    .team-slide .brand-context { font-size: 22px; font-weight: 900; letter-spacing: .03em; }
+    .team-slide .slide-inner { padding: 94px 32px 32px 48px; max-width: 1900px; }
+    .team-slide .team-layout { gap: 20px; height: auto; align-items: stretch; }
+    .team-slide .person { padding: 0; border: 1px solid #00ad9e; border-radius: 16px; background: #fff; overflow: hidden; }
+    .team-slide .person-head { padding: 20px; margin: 0; background: #031d35; gap: 12px; }
+    .team-slide .person-head h3 { color: white; font-size: clamp(23px, 2.3vw, 36px); line-height: 1.15; }
+    .team-slide .experience { background: #d9f541; color: #031d35; border-radius: 10px; padding: 8px 12px; font-weight: 800; white-space: nowrap; }
+    .team-slide .role { position: relative; grid-template-columns: 100px minmax(0, 1fr); gap: 22px; margin: 0 20px; padding: 20px 0; border-bottom: 1px solid #bce6df; }
+    .team-slide .role:last-child { border-bottom: 0; }
+    .team-slide .role time { color: #031d35; font-size: 15px; font-weight: 800; }
+    .team-slide .role > div { position: relative; padding-left: 20px; border-left: 2px solid #00bdad; }
+    .team-slide .role > div::before { content: ''; position: absolute; left: -6px; top: 4px; width: 10px; height: 10px; border-radius: 50%; background: #00bdad; }
+    .team-slide .role strong { color: #031d35; font-size: 17px; line-height: 1.35; }
+    .team-slide .role p { color: #24384b; font-size: 15px; line-height: 1.5; margin-top: 8px; }
+    @media screen and (min-width: 1100px) and (max-height: 850px) {
+      .team-slide .slide-inner { padding-top: 82px; }
+      .team-slide .person-head { padding: 14px 18px; }
+      .team-slide .role { padding: 12px 0; margin-inline: 16px; grid-template-columns: 82px minmax(0, 1fr); gap: 12px; }
+      .team-slide .role > div { padding-left: 14px; }
+      .team-slide .role p { font-size: 14px; line-height: 1.4; margin-top: 5px; }
+      .team-slide .role strong { font-size: 16px; }
+      .team-slide .role time { font-size: 14px; }
+    }
+    @media screen and (max-width: 600px) {
+      .team-slide::before { width: 10px; }
+      .team-slide .brand { left: 28px; }
+      .team-slide .slide-inner { padding: 92px 18px 32px 28px; }
+      .team-slide .person-head { padding: 18px; }
+      .team-slide .role { grid-template-columns: minmax(0, 1fr); gap: 10px; margin-inline: 18px; }
+    }
+
     .comparison .slide-inner { padding-top: 36px; }
     .comparison h2 { font-size: clamp(30px, 3vw, 48px); margin-bottom: 22px; }
     .comparison-step { margin: 0 0 12px; font-size: 15px; font-weight: 800; letter-spacing: .06em; }
@@ -674,7 +708,7 @@
         <span class="page">02 / 14</span>
       </section>
 
-      <section class="slide">
+      <section class="slide team-slide">
         <div class="brand"><span class="brand-context">The team</span></div>
         <div class="slide-inner with-brand">
           <div class="team-layout">
