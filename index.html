@@ -481,7 +481,7 @@
     .slide.courtside-cover { color: #fff; background: #031d35 url('assets/dinkvision/hero-courtside.png') center right / cover no-repeat; }
     .courtside-cover .slide-inner { display: flex; align-items: center; padding: clamp(28px, 4vw, 72px); max-width: 1800px; }
     .courtside-cover .cover-copy { width: 65%; min-width: 0; }
-    .courtside-cover .product-logo { width: clamp(180px, 25vw, 390px); margin: 0 0 clamp(18px, 3vh, 36px); filter: none; }
+    .courtside-cover .product-logo { width: clamp(180px, 25vw, 390px); margin: 0 0 clamp(18px, 3vh, 36px); filter: url(#cover-logo-transparent); }
     .courtside-cover h1 { margin: 0 0 24px; font-family: Impact, 'Arial Narrow', var(--display); font-size: clamp(58px, 8.5vw, 148px); font-style: italic; font-weight: 900; line-height: .98; letter-spacing: -.025em; text-transform: uppercase; }
     .courtside-cover h1 span { display: block; white-space: nowrap; color: #fff; }
     .courtside-cover h1 span:last-child { color: #00c9b7; }
@@ -624,6 +624,14 @@
   </style>
 </head>
 <body>
+  <svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute;pointer-events:none">
+    <defs>
+      <!-- Make the supplied logo's dark navy pixels transparent while retaining its original white and teal artwork. -->
+      <filter id="cover-logo-transparent" color-interpolation-filters="sRGB" x="0" y="0" width="100%" height="100%">
+        <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 6 0 0 -0.9"/>
+      </filter>
+    </defs>
+  </svg>
   <main class="stage" aria-label="WrenLabs Dink Vision presentation">
     <div class="deck" id="deck">
 
