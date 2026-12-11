@@ -788,6 +788,21 @@
       .product-gallery .device-photo img { max-height: none; }
       .product-showcase .feature-tags span, .product-gallery .feature-tags span { font-size: 12px; }
     }
+    /* Keep both screenshot rows visible on landscape tablets without stretching images. */
+    @media screen and (min-width: 1000px) and (min-height: 650px) and (max-height: 950px) {
+      .product-walkthrough .wrenque-copy { padding-top: 54px; padding-bottom: 16px; gap: 8px 24px; }
+      .product-walkthrough h2 { font-size: 36px; }
+      .product-walkthrough .gallery { padding: 16px clamp(24px, 4vw, 64px) 20px; gap: 20px; }
+      .product-walkthrough .walkthrough-group { gap: 10px; justify-items: center; }
+      .product-walkthrough .walkthrough-group h3 { justify-self: stretch; font-size: 16px; line-height: 1.3; }
+      .product-walkthrough .hero-shot, .product-walkthrough .thumb {
+        width: min(100%, calc((100dvh - 530px) * 1.08));
+        max-width: 100%;
+      }
+      .product-walkthrough .gallery-shot span { font-size: 11px; line-height: 1.3; padding: 6px; text-align: center; }
+    }
+    .product-walkthrough .gallery-shot { min-width: 0; }
+    .product-walkthrough .gallery-shot img { aspect-ratio: auto; }
     .slide[hidden] { display: none !important; }
     @media print {
       .comparison .slide-inner { padding: 26px 64px; }
@@ -1134,7 +1149,15 @@
       button.className = "gallery-shot";
       button.setAttribute("aria-label", "Enlarge " + source.alt);
       const caption = document.createElement("span");
-      caption.textContent = source.alt;
+      const shortCaptions = {
+        "WrenQue live court and session dashboard": "Live courts & sessions",
+        "WrenQue add game dialog": "Add a game",
+        "WrenQue game and waiting queue": "Game queue",
+        "WrenQue public game queue display": "Public queue display",
+        "WrenQue waiting queue": "Waiting queue",
+        "WrenQue match history": "Match history"
+      };
+      caption.textContent = shortCaptions[source.alt] || source.alt;
       source.replaceWith(button);
       button.append(source, caption);
     });
