@@ -557,39 +557,43 @@
       .package-title-slide .package-title { font-size: clamp(32px, 9vw, 42px); }
     }
 
-    .team-slide { background: #fffefa; }
-    .team-slide::before { content: ''; position: absolute; inset: 0 auto 0 0; width: 18px; background: linear-gradient(145deg, transparent 46%, #00c9b7 46%, #00c9b7 51%, transparent 51%, transparent 75%, #d9f541 75%, #d9f541 80%, transparent 80%), #031d35; }
-    .team-slide .brand { left: 48px; color: #031d35; border-left: 6px solid #00c9b7; padding-left: 14px; }
-    .team-slide .brand-context { font-size: 22px; font-weight: 900; letter-spacing: .03em; }
-    .team-slide .slide-inner { padding: 94px 32px 32px 48px; max-width: 1900px; }
-    .team-slide .team-layout { gap: 20px; height: auto; align-items: stretch; }
-    .team-slide .person { padding: 0; border: 1px solid #00ad9e; border-radius: 16px; background: #fff; overflow: hidden; }
-    .team-slide .person-head { padding: 20px; margin: 0; background: #031d35; gap: 12px; }
-    .team-slide .person-head h3 { color: white; font-size: clamp(23px, 2.3vw, 36px); line-height: 1.15; }
-    .team-slide .experience { background: #d9f541; color: #031d35; border-radius: 10px; padding: 8px 12px; font-weight: 800; white-space: nowrap; }
-    .team-slide .role { position: relative; grid-template-columns: 100px minmax(0, 1fr); gap: 22px; margin: 0 20px; padding: 20px 0; border-bottom: 1px solid #bce6df; }
-    .team-slide .role:last-child { border-bottom: 0; }
-    .team-slide .role time { color: #031d35; font-size: 15px; font-weight: 800; }
-    .team-slide .role > div { position: relative; padding-left: 20px; border-left: 2px solid #00bdad; }
-    .team-slide .role > div::before { content: ''; position: absolute; left: -6px; top: 4px; width: 10px; height: 10px; border-radius: 50%; background: #00bdad; }
-    .team-slide .role strong { color: #031d35; font-size: 17px; line-height: 1.35; }
-    .team-slide .role p { color: #24384b; font-size: 15px; line-height: 1.5; margin-top: 8px; }
-    @media screen and (min-width: 1100px) and (max-height: 850px) {
-      .team-slide .slide-inner { padding-top: 82px; }
-      .team-slide .person-head { padding: 14px 18px; }
-      .team-slide .role { padding: 12px 0; margin-inline: 16px; grid-template-columns: 82px minmax(0, 1fr); gap: 12px; }
-      .team-slide .role > div { padding-left: 14px; }
-      .team-slide .role p { font-size: 14px; line-height: 1.4; margin-top: 5px; }
-      .team-slide .role strong { font-size: 16px; }
-      .team-slide .role time { font-size: 14px; }
+    .team-slide { background:#fffefa; --team-ink:#031d35; --team-pad:clamp(18px,3vw,60px); }
+    .team-slide .slide-inner { padding:0; display:flex; flex-direction:column; }
+    .team-banner { display:flex; align-items:center; justify-content:space-between; gap:2vw; background:var(--team-ink); padding:clamp(12px,2vh,26px) var(--team-pad); }
+    .team-banner h2 { color:white; margin:0; font-size:clamp(29px,3.6vw,72px); line-height:1.1; text-wrap:balance; }
+    .team-banner h2::after { content:""; display:block; margin-top:.22em; width:2.3em; height:.1em; background:#d6f534; }
+    .team-banner svg { width:31%; }
+    .team-slide .team-layout { flex:1; height:auto; width:100%; max-width:2000px; margin:auto; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0; padding:clamp(16px,3vh,40px) var(--team-pad); }
+    .team-slide .person { display:flex; flex-direction:column; justify-content:space-between; padding:0 var(--team-pad) 0 0; border:0; box-shadow:none; background:none; }
+    .team-slide .person + .person { border-left:1px solid #79ccc2; padding:0 0 0 var(--team-pad); }
+    .team-slide .person-head { align-items:baseline; gap:6px; flex-wrap:wrap; border:0; padding:0; margin:0 0 .5em; }
+    .team-slide .person h3 { color:var(--team-ink); font-size:clamp(23px,2.85vw,56px); line-height:1.12; }
+    .team-slide .person .experience { color:#00665e; text-transform:uppercase; font-size:clamp(13px,1.4vw,26px); }
+    .team-slide .role { display:block; position:relative; margin-left:1.85em; padding:.56em .8em; border:0; font-size:clamp(14px,min(1.35vw,2.02vh),24px); }
+    .team-slide .role::before { content:""; position:absolute; left:-1.3em; top:1em; bottom:-100%; border-left:1px solid #36bcaf; }
+    .team-slide .role:last-child::before { display:none; }
+    .team-slide .role::after { content:""; position:absolute; top:.8em; left:-1.7em; width:.82em; height:.82em; background:#00aa9d; border-radius:50%; }
+    .team-slide .person-head + .role { background:linear-gradient(100deg,#e4f8ed,#effaed); box-shadow:inset 5px 0 #bee82e; border-radius:3px; }
+    .team-slide .role time { color:#007569; text-transform:uppercase; font-size:.94em; letter-spacing:.035em; }
+    .team-slide .role strong { color:var(--team-ink); font-size:1.12em; margin:2px 0; }
+    .team-slide .role p { color:#182f42; font-size:1em; line-height:1.32; }
+    @media screen and (min-width: 900px) and (max-height: 800px) {
+      .team-slide .role { padding:.35em .7em; }
+      .team-slide .team-layout { padding-block:12px; }
+      .team-slide .person h3 { font-size:2.45vw; }
+      .team-banner { padding-block:10px; }
+      .team-banner h2 { font-size:3.1vw; }
+      .team-banner svg { max-height:52px; }
     }
-    @media screen and (max-width: 600px) {
-      .team-slide::before { width: 10px; }
-      .team-slide .brand { left: 28px; }
-      .team-slide .slide-inner { padding: 92px 18px 32px 28px; }
-      .team-slide .person-head { padding: 18px; }
-      .team-slide .role { grid-template-columns: minmax(0, 1fr); gap: 10px; margin-inline: 18px; }
+    @media screen and (max-width:899px) {
+      .team-slide .team-layout { grid-template-columns:1fr; gap:22px; max-width:700px; }
+      .team-slide .person { padding:0; }
+      .team-slide .person + .person { padding:20px 0 0; border:0; border-top:1px solid #79ccc2; }
+      .team-slide .role { font-size:16px; padding-block:.75em; }
+      .team-slide .person-head { flex-direction:row; }
+      .team-banner svg { display:none; }
     }
+    @media print { .team-slide .role { font-size:18px; } }
 
     .comparison .slide-inner { padding-top: 36px; }
     .comparison h2 { font-size: clamp(30px, 3vw, 48px); margin-bottom: 22px; }
@@ -969,20 +973,32 @@
       </section>
 
       <section class="slide team-slide">
-        <div class="brand"><span class="brand-context">The team</span></div>
-        <div class="slide-inner with-brand">
+        <div class="slide-inner">
+          <header class="team-banner">
+            <h2>The People Behind DinkVision</h2>
+            <svg viewBox="0 0 420 58" aria-hidden="true">
+              <g fill="none" stroke="#27dacb" stroke-width="1.5">
+                <path d="M4 54 80 27H340L416 54Z M210 27V54 M140 27 110 54 M280 27 310 54 M42 40H126 M295 40H378"/>
+                <path d="M184 55V28L236 3V30Z" fill="#094456"/>
+                <path d="M184 37 236 12 M184 46 236 21 M197 22V48 M210 16V42 M223 10V36" opacity=".6"/>
+              </g>
+              <circle cx="325" cy="28" r="15" fill="#d6f534"/>
+              <g fill="#032039"><circle cx="325" cy="28" r="2.7"/><circle cx="315" cy="28" r="2"/><circle cx="335" cy="28" r="2"/><circle cx="320" cy="19" r="2"/><circle cx="330" cy="19" r="2"/><circle cx="320" cy="37" r="2"/><circle cx="330" cy="37" r="2"/></g>
+            </svg>
+          </header>
           <div class="team-layout">
             <article class="person reveal">
               <div class="person-head"><h3>Raynato Pedrajeta</h3><span class="experience">8+ years</span></div>
+              <div class="role"><time>2026 – Present</time><div><strong>Full-time Freelance Software Engineer</strong><p>Started WrenLabs PH.</p></div></div>
               <div class="role"><time>2026</time><div><strong>AI Builder, 917Ventures Inc.</strong><p>Building multi-tenant OpenClaw products, specialist agent teams, governed workflows, operational dashboards, scheduled automations, integrations, and AI cost observability.</p></div></div>
-              <div class="role"><time>Jun 2025<br>to 2026</time><div><strong>Application Development Team Lead, Accenture</strong><p>Led the Philippine engineering workstream for a Google project while working hands-on with Python, Vertex AI, Gemini, RAG pipelines, orchestration APIs, Angular, and TypeScript.</p></div></div>
-              <div class="role"><time>Jun 2020<br>to May 2025</time><div><strong>Application Development Senior Analyst, Accenture</strong><p>Worked as a GenAI sub-lead, Python backend developer, frontend team lead, POC contributor, Kanban facilitator, Hyperledger Cacti contributor, and DAML developer.</p></div></div>
+              <div class="role"><time>Jun 2025 – 2026</time><div><strong>Application Development Team Lead, Accenture</strong><p>Led the Philippine engineering workstream for a Google project while working hands-on with Python, Vertex AI, Gemini, RAG pipelines, orchestration APIs, Angular, and TypeScript.</p></div></div>
+              <div class="role"><time>Jun 2020 – May 2025</time><div><strong>Application Development Senior Analyst, Accenture</strong><p>Worked as a GenAI sub-lead, Python backend developer, frontend team lead, POC contributor, Kanban facilitator, Hyperledger Cacti contributor, and DAML developer.</p></div></div>
             </article>
             <article class="person reveal d2">
               <div class="person-head"><h3>Renzo Pedrajeta</h3><span class="experience">5+ years</span></div>
-              <div class="role"><time>2024 to<br>present</time><div><strong>AI Builder &amp; Software Developer</strong><p>Builds AI-assisted applications, business automation workflows, and full-stack digital products, with a focus on rapid prototyping and practical software delivery.</p></div></div>
-              <div class="role"><time>2022 to<br>2023</time><div><strong>Applications Developer, Accenture</strong><p>Developed enterprise frontend and backend features using Python and Java. Supported design, testing, deployment, maintenance, and technical documentation.</p></div></div>
-              <div class="role"><time>2021 to<br>2022</time><div><strong>Applications Engineer, Sumidenso</strong><p>Developed and maintained C# and .NET applications while supporting troubleshooting, performance, and technical documentation.</p></div></div>
+              <div class="role"><time>2024 – present</time><div><strong>AI Builder &amp; Software Developer</strong><p>Builds AI-assisted applications, business automation workflows, and full-stack digital products, with a focus on rapid prototyping and practical software delivery.</p></div></div>
+              <div class="role"><time>2022 – 2023</time><div><strong>Applications Developer, Accenture</strong><p>Developed enterprise frontend and backend features using Python and Java. Supported design, testing, deployment, maintenance, and technical documentation.</p></div></div>
+              <div class="role"><time>2021 – 2022</time><div><strong>Applications Engineer, Sumidenso</strong><p>Developed and maintained C# and .NET applications while supporting troubleshooting, performance, and technical documentation.</p></div></div>
               <div class="role"><time>2019</time><div><strong>Full Stack Software Engineer, Chatbot PH</strong><p>Developed PHP and MySQL chatbot applications and supported conversational design, testing, and performance monitoring.</p></div></div>
             </article>
           </div>
