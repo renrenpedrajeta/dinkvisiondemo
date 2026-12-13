@@ -992,9 +992,33 @@
       .controls, .progress, .hint { display: none !important; }
       .reveal { animation: none !important; opacity: 1 !important; transform: none !important; }
     }
+    #presentation[hidden], #signin[hidden] { display: none !important; }
+    #signin { position: fixed; inset: 0; overflow: auto; display: grid; padding: 24px; background: #031d35; color: white; }
+    #signin form { margin: auto; width: min(100%, 340px); display: grid; gap: 10px; }
+    #signin img { width: min(180px, 60%); }
+    #signin h1 { font-size: 32px; margin: 12px 0; color: white; letter-spacing: -.03em; }
+    #signin input, #signin button { padding: 12px; border-radius: 6px; font: inherit; border: 1px solid #8098a6; }
+    #signin button { background: #00d7c8; color: #031d35; border: 0; font-weight: 700; cursor: pointer; }
+    #login-error { color: #ffc2bc; margin: 0; }
+    .controls #logout { width: auto; padding-inline: 8px; white-space: nowrap; font-size: 13px; border-radius: 12px; }
+    @media (max-width: 400px) { .controls { gap: 2px; } }
   </style>
 </head>
 <body>
+  <main id="signin">
+    <form id="login-form">
+      <img src="assets/dinkvision/dinkvision-white-aqua.png" alt="DinkVision">
+      <h1>Presentation sign-in</h1>
+      <label for="username">Username</label>
+      <input id="username" autocomplete="username" autocapitalize="none" spellcheck="false" required>
+      <label for="password">Password</label>
+      <input id="password" type="password" autocomplete="current-password" required>
+      <label><input id="show-password" type="checkbox"> Show password</label>
+      <p id="login-error" role="alert"></p>
+      <button type="submit">Sign in</button>
+    </form>
+  </main>
+  <div id="presentation" hidden>
   <svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute;pointer-events:none">
     <defs>
       <!-- Make the supplied logo's dark navy pixels transparent while retaining its original white and teal artwork. -->
@@ -1419,6 +1443,7 @@
     <span class="counter" id="counter" aria-live="polite">1 / 19</span>
     <button id="next" type="button" aria-label="Next slide">&#8250;</button>
     <button id="full" type="button" aria-label="Enter full screen" aria-pressed="false">&#9974;</button>
+    <button id="logout" type="button">Log out</button>
   </nav>
   <div class="progress" id="progress" aria-hidden="true"></div>
   <div class="hint">Arrow keys to navigate · F for full screen</div>
@@ -1427,6 +1452,7 @@
     <header><strong id="screenshot-title">PikolScore</strong><button type="button" id="close-screenshot">Close</button></header>
     <img alt="">
   </dialog>
+  </div>
   <script>
     // Reuse the actual DinkVision logo rather than a concept/mockup logo.
     document.querySelectorAll(".clean-gallery .brand").forEach(brand => {
@@ -1486,6 +1512,7 @@
     }
 
     function show(index, updateHash = true) {
+      if (presentation.hidden) return;
       current = (index + slides.length) % slides.length;
       slides.forEach((slide, slideIndex) => {
         if (slideIndex !== current && slide.classList.contains("active")) {
@@ -1509,7 +1536,7 @@
     document.getElementById("next").addEventListener("click", () => show(current + 1));
     document.getElementById("full").addEventListener("click", toggleFullscreen);
     document.addEventListener("keydown", event => {
-      if (viewer.open) return;
+      if (presentation.hidden || viewer.open) return;
       // Let focused controls handle Enter/Space without also advancing a slide.
       if (event.target.closest("button, video, summary, a, input, textarea, select, [contenteditable]")) return;
       if (["ArrowRight", "PageDown", " ", "Enter"].includes(event.key)) { event.preventDefault(); show(current + 1); }
@@ -1520,7 +1547,7 @@
     });
     let touchStart = null;
     document.addEventListener("touchstart", event => {
-      if (viewer.open || event.target.closest("button, video")) { touchStart = null; return; }
+      if (presentation.hidden || viewer.open || event.target.closest("button, video")) { touchStart = null; return; }
       if (event.touches.length !== 1) { touchStart = null; return; }
       const touch = event.changedTouches[0];
       touchStart = { x: touch.clientX, y: touch.clientY };
@@ -1539,7 +1566,64 @@
     document.addEventListener("fullscreenchange", syncFullscreenButton);
     window.addEventListener("hashchange", () => show(Number(location.hash.slice(1)) - 1 || 0, false));
     syncFullscreenButton();
-    show(current, false);
+    const presentation = document.getElementById("presentation");
+    const signin = document.getElementById("signin");
+    const loginForm = document.getElementById("login-form");
+    const loginError = document.getElementById("login-error");
+    const sessionKey = "dinkvisiondemo.presenter";
+
+    function syncSession() {
+      let signedIn = false;
+      try { signedIn = localStorage.getItem(sessionKey) === "1"; }
+      catch { loginError.textContent = "Enable browser storage to sign in."; }
+      presentation.hidden = !signedIn;
+      signin.hidden = signedIn;
+      if (signedIn) {
+        show(Math.max(0, Math.min(slides.length - 1, parseInt(location.hash.slice(1), 10) - 1 || 0)), false);
+      } else {
+        presentation.querySelectorAll("video").forEach(video => video.pause());
+        if (viewer.open) viewer.close();
+        if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+        document.title = "DinkVision | Sign in";
+        touchStart = null;
+      }
+    }
+
+    document.getElementById("show-password").addEventListener("change", event => {
+      loginForm.elements.password.type = event.target.checked ? "text" : "password";
+    });
+    loginForm.addEventListener("input", () => { loginError.textContent = ""; });
+    loginForm.addEventListener("submit", async event => {
+      event.preventDefault();
+      const username = loginForm.elements.username.value.trim().replace(/\\$/, "");
+      const credentials = username + ":" + loginForm.elements.password.value.trim();
+      try {
+        const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(credentials));
+        const hash = Array.from(new Uint8Array(digest), byte => byte.toString(16).padStart(2, "0")).join("");
+        if (hash !== "aa6d1c0859d7dbee790da166898977c40073606f691194a85b24837f92df820e") {
+          loginError.textContent = "Incorrect username or password.";
+          loginForm.elements.password.select();
+          return;
+        }
+        localStorage.setItem(sessionKey, "1");
+        loginForm.reset();
+        loginForm.elements.password.type = "password";
+        loginError.textContent = "";
+        syncSession();
+      } catch {
+        loginError.textContent = "Open the presentation over HTTPS and enable browser storage to sign in.";
+      }
+    });
+    document.getElementById("logout").addEventListener("click", () => {
+      localStorage.removeItem(sessionKey);
+      syncSession();
+      loginForm.elements.username.focus();
+    });
+    window.addEventListener("storage", event => {
+      if (event.key === sessionKey || event.key === null) syncSession();
+    });
+    window.addEventListener("pageshow", syncSession);
+    syncSession();
   </script>
 </body>
 </html>
