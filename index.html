@@ -928,6 +928,56 @@
       .finance header { font-size:10px; }
     }
     @media print { .finance .slide-inner { font-size:22px; padding:22px 60px 54px; gap:12px; } .forecast svg { height:350px; } .price-cover .page {color:white;} }
+    .client-footage {
+      container-type: size;
+      background: radial-gradient(ellipse at 90% 100%, #005256, transparent 58%), #031d35;
+      color: white;
+    }
+    .client-footage .slide-inner {
+      display: grid;
+      align-content: center;
+      gap: 5cqh;
+      padding: 4cqh 4cqw;
+      margin-inline: auto;
+    }
+    .footage-header {
+      display: flex;
+      align-items: center;
+      gap: 2cqw;
+      font-size: clamp(11px, 1.2cqw, 22px);
+      font-weight: 800;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+    }
+    .footage-header img { width: min(16cqw, 30cqh); }
+    .footage-header::before { content: ""; order: 1; height: 2px; background: #00d7c8; flex: 1; }
+    .footage-header span { order: 2; }
+    .footage-layout {
+      display: grid;
+      grid-template-columns: 24% 1fr;
+      gap: 4%;
+      align-items: center;
+      justify-items: center;
+      text-align: center;
+    }
+    .footage-club img { width: min(18cqw, 42cqh); border-radius: 10%; }
+    .footage-club h2 { color: white; font-size: min(2.7cqw, 6cqh); line-height: 1.1; margin: 3cqh 0 1cqh; }
+    .footage-club span { color: #dbf641; font-size: clamp(12px, 1.4cqw, 24px); font-weight: 700; }
+    .footage-layout video {
+      display: block;
+      width: min(100%, 133cqh);
+      aspect-ratio: 16 / 9;
+      background: #000;
+      border-radius: 1cqw;
+      box-shadow: 0 0 0 1px #00d7c88c, 0 16px 48px #0005;
+    }
+    @container (max-aspect-ratio: 11/10) {
+      .footage-header img { width: 34cqw; }
+      .footage-layout { grid-template-columns: 100%; gap: 4cqh; }
+      .footage-club img { width: min(38cqw, 19cqh); }
+      .footage-club h2 { font-size: min(8cqw, 4cqh); margin-top: 1.5cqh; }
+      .footage-layout video { width: min(100%, 70cqh); }
+    }
     .slide[hidden] { display: none !important; }
     @media print {
       .comparison .slide-inner { padding: 26px 64px; }
@@ -1046,6 +1096,48 @@
       </section>
 
       
+
+      <section class="slide client-footage" aria-label="Sample footage from iPlay Sports Club">
+        <div class="slide-inner">
+          <header class="footage-header">
+            <img src="assets/dinkvision/dinkvision-white-aqua.png" alt="DinkVision">
+            <span>Client footage</span>
+          </header>
+          <div class="footage-layout">
+            <div class="footage-club">
+              <img src="assets/iplay/club.jpg" alt="">
+              <h2>iPlay Sports Club</h2>
+              <span>Indoor doubles · 00:37</span>
+            </div>
+            <video controls playsinline preload="none" poster="assets/iplay/poster.jpg"
+                   src="assets/iplay/match.mp4" aria-label="Doubles match at iPlay Sports Club">
+              <a href="assets/iplay/match.mp4">Watch the match footage</a>
+            </video>
+          </div>
+        </div>
+        <span class="page">06 / 19</span>
+      </section>
+
+      <section class="slide client-footage" aria-label="Sample footage from Dink Garage">
+        <div class="slide-inner">
+          <header class="footage-header">
+            <img src="assets/dinkvision/dinkvision-white-aqua.png" alt="DinkVision">
+            <span>Client footage</span>
+          </header>
+          <div class="footage-layout">
+            <div class="footage-club">
+              <img src="assets/dinkgarage/club.jpg" alt="">
+              <h2>Dink Garage</h2>
+              <span>Indoor doubles · 00:33</span>
+            </div>
+            <video controls playsinline preload="none" poster="assets/dinkgarage/poster.jpg"
+                   src="assets/dinkgarage/match.mp4" aria-label="Doubles match at Dink Garage">
+              <a href="assets/dinkgarage/match.mp4">Watch the match footage</a>
+            </video>
+          </div>
+        </div>
+        <span class="page">07 / 19</span>
+      </section>
 
       <section class="slide package-title-slide">
         <div class="brand"><span class="brand-context">DinkVision package</span></div>
@@ -1322,7 +1414,7 @@
 
   <nav class="controls" aria-label="Presentation controls">
     <button id="prev" type="button" aria-label="Previous slide">&#8249;</button>
-    <span class="counter" id="counter" aria-live="polite">1 / 17</span>
+    <span class="counter" id="counter" aria-live="polite">1 / 19</span>
     <button id="next" type="button" aria-label="Next slide">&#8250;</button>
     <button id="full" type="button" aria-label="Enter full screen" aria-pressed="false">&#9974;</button>
   </nav>
@@ -1394,6 +1486,9 @@
     function show(index, updateHash = true) {
       current = (index + slides.length) % slides.length;
       slides.forEach((slide, slideIndex) => {
+        if (slideIndex !== current && slide.classList.contains("active")) {
+          slide.querySelectorAll("video").forEach(video => video.pause());
+        }
         slide.classList.toggle("active", slideIndex === current);
         slide.setAttribute("aria-hidden", slideIndex === current ? "false" : "true");
       });
@@ -1414,7 +1509,7 @@
     document.addEventListener("keydown", event => {
       if (viewer.open) return;
       // Let focused controls handle Enter/Space without also advancing a slide.
-      if (event.target.closest("button, summary, a, input, textarea, select, [contenteditable]")) return;
+      if (event.target.closest("button, video, summary, a, input, textarea, select, [contenteditable]")) return;
       if (["ArrowRight", "PageDown", " ", "Enter"].includes(event.key)) { event.preventDefault(); show(current + 1); }
       if (["ArrowLeft", "PageUp", "Backspace"].includes(event.key)) { event.preventDefault(); show(current - 1); }
       if (event.key === "Home") show(0);
@@ -1423,7 +1518,7 @@
     });
     let touchStart = null;
     document.addEventListener("touchstart", event => {
-      if (viewer.open || event.target.closest("button")) { touchStart = null; return; }
+      if (viewer.open || event.target.closest("button, video")) { touchStart = null; return; }
       if (event.touches.length !== 1) { touchStart = null; return; }
       const touch = event.changedTouches[0];
       touchStart = { x: touch.clientX, y: touch.clientY };
