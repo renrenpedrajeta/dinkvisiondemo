@@ -935,6 +935,7 @@
     }
     .client-footage .slide-inner {
       display: grid;
+      grid-template-columns: minmax(0, 1fr);
       align-content: center;
       gap: 5cqh;
       padding: 4cqh 4cqw;
@@ -954,14 +955,15 @@
     .footage-header span { order: 2; }
     .footage-layout {
       display: grid;
-      grid-template-columns: 24% 1fr;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 3fr);
       gap: 4%;
       align-items: center;
       justify-items: center;
       text-align: center;
     }
-    .footage-club img { width: min(18cqw, 42cqh); border-radius: 10%; }
-    .footage-club h2 { color: white; font-size: min(2.7cqw, 6cqh); line-height: 1.1; margin: 3cqh 0 1cqh; }
+    .footage-club { width: 100%; min-width: 0; }
+    .footage-club img { display: block; width: min(88%, 32cqh); height: auto; margin-inline: auto; border-radius: 10%; }
+    .footage-club h2 { color: white; font-size: clamp(16px, min(2.2cqw, 5cqh), 38px); line-height: 1.1; margin: 2cqh 0 1cqh; }
     .footage-club span { color: #dbf641; font-size: clamp(12px, 1.4cqw, 24px); font-weight: 700; }
     .footage-layout video {
       display: block;
